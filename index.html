@@ -1,0 +1,75 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>שיחה בחברותא</title>
+<link href="https://fonts.googleapis.com/css2?family=Bona+Nova:wght@400;700&family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans Hebrew",sans-serif;color:#33251a;background:#f3e7cf;background-image:radial-gradient(circle at 88% 8%,transparent 0 52px,rgba(122,78,38,.16) 53px 57px,transparent 58px),radial-gradient(circle at 4% 92%,transparent 0 70px,rgba(122,78,38,.12) 71px 75px,transparent 76px),repeating-linear-gradient(0deg,rgba(90,60,30,.025) 0 1px,transparent 1px 7px)}
+body:before{content:"ויחי יעקב בארץ מצרים · ואלה שמות בני ישראל · שלח את עמי · כי אהיה עמך · ויחי יעקב בארץ מצרים · ואלה שמות בני ישראל · שלח את עמי";position:fixed;inset:18% -10% auto;transform:rotate(-4deg);font-family:"Bona Nova",serif;font-size:34px;line-height:2.2;color:rgba(90,60,30,.055);pointer-events:none;white-space:nowrap}
+main{max-width:760px;margin:auto;padding:22px 18px 48px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-family:"Bona Nova",serif;font-weight:700;font-size:24px;color:#12365f}.points{background:#fff8;border:1px solid #d9bd7a;border-radius:99px;padding:7px 14px;font-weight:700}
+.screen{display:none;animation:in .35s}@keyframes in{from{opacity:0;transform:translateY(10px)}}.screen.on{display:block}
+h1{font-family:"Bona Nova",serif;font-size:clamp(42px,9vw,68px);line-height:1.05;text-align:center;color:#3a2415;margin:34px 0 8px}h2{font-family:"Bona Nova",serif;font-size:34px;color:#12365f}.sub{text-align:center;font-size:19px;color:#72563a}
+.card{background:rgba(255,252,244,.88);border:1px solid #e0c98e;border-radius:28px;padding:24px;box-shadow:0 18px 45px rgba(74,47,29,.13);margin:22px 0}
+button{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:99px;padding:17px;background:linear-gradient(135deg,#174a7c,#0d2c4f);color:#fff;font-family:"Bona Nova",serif;font-size:25px;font-weight:700;box-shadow:0 12px 25px rgba(13,44,79,.28)}
+.google{width:100%;padding:15px;border-radius:99px;border:1px solid #d8c391;background:#fff;font-weight:700;font-size:18px}
+label{font-weight:700;display:block;margin:18px 0 8px}input,select{width:100%;padding:14px;border:1px solid #d8c391;border-radius:16px;font:inherit;background:#fff}
+.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid #c9a95c;background:#fffaf0;border-radius:99px;padding:10px 16px}.chip.sel{background:#12365f;color:white}
+.parasha{display:block;margin:24px auto 6px;background:#fff;border:0;border-radius:99px;padding:12px 34px;font-family:"Bona Nova",serif;font-size:28px;font-weight:700;color:#12365f;box-shadow:0 8px 24px #0001}
+.circles{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:26px auto}.circle{aspect-ratio:1;border-radius:50%;border:3px solid #d4af5f;background:radial-gradient(circle at 35% 25%,#245b8f,#0d2c4f 68%);color:#fff;padding:28px;font-family:"Bona Nova",serif;font-size:clamp(21px,5vw,31px);font-weight:700;line-height:1.25;box-shadow:0 18px 35px rgba(13,44,79,.3);transition:.2s}.circle:hover{transform:translateY(-4px) scale(1.02)}.circle small{display:block;font-family:"IBM Plex Sans Hebrew";font-size:15px;color:#f0d48a;margin-top:12px}.circle:nth-child(3){grid-column:1/-1;width:52%;justify-self:center;margin-top:-8px}.circle.sel{outline:5px solid #fff;box-shadow:0 0 0 8px #d4af5f}
+.wait{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border-radius:99px;padding:14px;margin:18px auto;max-width:520px;font-weight:700}.dot{width:15px;height:15px;border-radius:50%;background:#35c759;box-shadow:0 0 0 6px #35c75922}
+.progress{height:10px;background:#e7d6ae;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#d4af5f,#12365f);width:25%;transition:.3s}
+.turn{display:inline-block;background:#12365f;color:#fff;border-radius:99px;padding:6px 14px;font-weight:700}.q{background:#f7ecd2;border-right:5px solid #d4af5f;border-radius:16px;padding:16px;font-weight:700}
+.answers{display:grid;gap:10px}.answer{padding:15px;border-radius:18px;border:1px solid #d8c391;background:#fff;text-align:right}.answer.right{background:#dff3df;border-color:#57a65a}.answer.wrong{background:#ffe1dd}
+.small{font-size:14px;color:#72563a;text-align:center}.link{color:#12365f;font-weight:700}
+@media(max-width:560px){.circles{gap:9px}.circle{padding:18px}.circle:nth-child(3){width:58%}}
+</style></head><body><main>
+<div class="top"><div class="brand">שיחה בחברותא</div><div class="points">⭐ <span id="pts">0</span> נקודות</div></div>
+
+<section id="welcome" class="screen on"><h1>ללמוד שיחה.<br>לא לבד.</h1><p class="sub">שיחה שבועית של הרבי, מונגשת בשפה שלך — בקבוצה או בחברותא.</p>
+<div class="card"><button class="google" onclick="show('quizprofile')">כניסה עם Google</button><p class="small">הדגמה מקומית — הכניסה האמיתית תחובר בהמשך.</p></div></section>
+
+<section id="quizprofile" class="screen"><h2>כדי להתאים לך את הלימוד</h2><div class="card">
+<label>איך קוראים לך?</label><input id="name" value="זאמקע">
+<label>מה הכי מתאר אותך?</label><div class="chips" id="audience"><button class="chip">נוער</button><button class="chip sel">סטודנטים וצעירים</button><button class="chip">מבוגרים</button><button class="chip">קבוצה מעורבת</button></div>
+<label>כמה רקע יש לך בלימוד שיחות?</label><div class="chips" id="level"><button class="chip sel">מתחילים מהבסיס</button><button class="chip">מכירים קצת</button><button class="chip">לומדים קבוע</button></div>
+<label>כמה זמן יש לכם?</label><select><option>15 דקות</option><option selected>30 דקות</option><option>45 דקות</option></select><br>
+<button class="primary" onclick="startHome()">להמשיך ללימוד השבועי</button></div></section>
+
+<section id="home" class="screen"><p class="sub" id="hello"></p><h1 style="margin-top:8px">שיחה בחברותא</h1><p class="sub">לימוד שבועי בשיחה של הרבי</p>
+<button class="parasha">פרשת שמות</button><p class="small">בחרו שאלה אחת שמסקרנת אתכם</p>
+<div class="circles">
+<button class="circle" onclick="pick(this,'למה משה סירב לשליחות?')">למה משה<br>סירב לשליחות?<small>שיחה א׳</small></button>
+<button class="circle" onclick="pick(this,'מה מסתתר בשם שמות?')">מה מסתתר<br>בשם ״שמות״?<small>שיחה ב׳</small></button>
+<button class="circle" onclick="pick(this,'איך יוצאים מהגלות הפנימית?')">איך יוצאים<br>מהגלות הפנימית?<small>שיחה ג׳</small></button></div>
+<div class="wait"><span class="dot"></span><span id="waitText">ממתין לחברותא · 1/2</span></div>
+<button class="primary" id="learnBtn" onclick="join()">להזמין חברותא</button>
+<p class="small">הלימוד נפתח רק כשעוד לומד אחד מצטרף.</p></section>
+
+<section id="learn" class="screen"><div class="progress"><i id="bar"></i></div><p class="small" id="stepText"></p>
+<div class="card"><span class="turn" id="turn"></span><h2 id="secTitle"></h2><p id="secText" style="font-size:19px;line-height:1.8"></p><div class="q" id="secQ"></div></div>
+<button class="primary" onclick="nextSec()">קראנו — לקטע הבא</button>
+<p class="small">מקור התוכן המלא: <a class="link" href="https://www.mafteiach.app/likkutei_sichos/by_parsha/shemot" target="_blank">מפתח — שיחות לפרשת שמות</a></p></section>
+
+<section id="finish" class="screen"><h1>סיימתם יחד 🎉</h1><div class="card"><h2>סיכום במשפט</h2><p style="font-size:19px;line-height:1.8">לפעמים דווקא מי שמרגיש לא מתאים הוא זה שנבחר לשליחות — והכוח לא בא ממנו לבד, אלא מהחיבור למי ששלח אותו.</p>
+<h2>שאלת סיום</h2><p>איפה בחיים שלך אתה מרגיש ״לא מתאים״ — ומה יכול להיות הצעד הראשון בכל זאת?</p>
+<h2>שאלון קצר</h2><p>מה אמר משה כשהקב״ה שלח אותו לפרעה?</p><div class="answers">
+<button class="answer" onclick="ans(this,false)">״אני מוכן, יוצאים לדרך״</button>
+<button class="answer" onclick="ans(this,true)">״מי אנכי כי אלך אל פרעה״</button>
+<button class="answer" onclick="ans(this,false)">״שלח את אהרן במקומי״</button></div>
+<p id="feedback" style="font-weight:700"></p></div>
+<button class="primary" onclick="show('home')">חזרה לבית</button></section>
+</main>
+<script>
+let chosen='למה משה סירב לשליחות?',joined=false,idx=0,points=0;
+document.querySelectorAll('.chips').forEach(g=>g.onclick=e=>{if(e.target.classList.contains('chip')){g.querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));e.target.classList.add('sel')}});
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');scrollTo(0,0)}
+function startHome(){hello.textContent='שלום, '+name.value+' 👋';show('home')}
+function pick(el,q){chosen=q;document.querySelectorAll('.circle').forEach(c=>c.classList.remove('sel'));el.classList.add('sel')}
+const secs=[
+['השאלה','משה רבינו, גדול הנביאים, מקבל שליחות להוציא את ישראל ממצרים — ומסרב שוב ושוב: ״מי אנכי כי אלך אל פרעה״. למה דווקא הוא?','מה לדעתכם עומד מאחורי הסירוב של משה?'],
+['העומק','הסירוב של משה לא נבע מחוסר אמונה, אלא מענווה ומהכרה בגודל השליחות. הוא לא ראה את עצמו כמרכז — ולכן דווקא הוא נבחר.','מתי ענווה עוזרת, ומתי היא הופכת לתירוץ לא לפעול?'],
+['התשובה','הקב״ה עונה למשה: ״כי אהיה עמך״. השליח לא הולך בכוחו שלו — הוא מחובר למשלח. כשהחיבור ברור, גם מי שמרגיש קטן יכול לעשות דברים גדולים.','מה נותן לך כוח כשאתה מרגיש לא מספיק?'],
+['לחיים שלנו','לכל אחד יש שליחות: בבית, בעבודה, עם חבר שצריך מילה טובה. לא מחכים להרגיש מוכנים לגמרי — מתחילים, והכוח מגיע תוך כדי.','מה השליחות הקטנה שלך השבוע?']];
+function join(){if(!joined){joined=true;waitText.textContent='החברותא הצטרפה · 2/2';learnBtn.textContent='ללימוד השבועי ←';return}idx=0;render();show('learn')}
+function render(){let s=secs[idx];turn.textContent='תורו של '+(idx%2? 'החברותא':name.value)+' לקרוא';secTitle.textContent='קטע '+(idx+1)+' — '+s[0];secText.textContent=s[1];secQ.textContent='לדיון: '+s[2];stepText.textContent=chosen+' · קטע '+(idx+1)+' מתוך '+secs.length;bar.style.width=((idx+1)/secs.length*100)+'%'}
+function nextSec(){points+=10;pts.textContent=points;idx++;idx<secs.length?render():show('finish')}
+function ans(el,ok){el.classList.add(ok?'right':'wrong');feedback.textContent=ok?'נכון! +20 נקודות ⭐':'לא בדיוק — נסו שוב';if(ok){points+=20;pts.textContent=points}}
+</script></body></html>
