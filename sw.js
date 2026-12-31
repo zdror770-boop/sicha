@@ -1,5 +1,5 @@
-/* שיחה בחברותא — service worker v3 */
-var CACHE = "sicha-v3";
+/* שיחה בחברותא — service worker v4 */
+var CACHE = "sicha-v4";
 var CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
